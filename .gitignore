@@ -1,0 +1,46 @@
+# Dependencies
+node_modules/
+
+# Build output
+build/
+dist/
+coverage/
+server.js
+*.tsbuildinfo
+
+# Environment & secrets
+.env*
+!.env.example
+
+# Logs
+*.log
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# Local AI / export artifacts
+.aistudio/
+Claude outputs/
+
+# Learner projects & local progress (generated at runtime)
+campus_coin/
+campus_coin_solo/
+playground/
+build-progress.json
+build-progress.json.tmp
+progress.txt
+.progress.txt.tmp
+*.db
+*.sqlite
+*.sqlite3
+
+# Python cache / virtualenvs (for tests/verify_course.py)
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/

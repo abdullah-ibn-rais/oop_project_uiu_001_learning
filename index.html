@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zero to Flask</title>
+  <meta name="description" content="Learn Flask, Jinja, HTMX, SQLite and Python classes by building one real project in small steps.">
+  <meta name="theme-color" content="#181825">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme-pref');
+        var theme = (saved === 'dracula-light' || saved === 'latte') ? 'dracula-light' : 'dracula';
+        document.documentElement.setAttribute('data-theme', theme);
+        var tc = document.querySelector('meta[name="theme-color"]');
+        if (tc) tc.setAttribute('content', theme === 'dracula-light' ? '#EFF1F5' : '#181825');
+        var savedLang = localStorage.getItem('lang-pref');
+        var lang = savedLang === 'bn' ? 'bn' : 'en';
+        document.documentElement.setAttribute('data-lang', lang);
+        document.documentElement.setAttribute('lang', lang);
+        var savedWrap = localStorage.getItem('code-wrap-pref');
+        document.documentElement.setAttribute('data-code-wrap', savedWrap === 'false' ? 'false' : 'true');
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'dracula');
+        document.documentElement.setAttribute('data-lang', 'en');
+        document.documentElement.setAttribute('lang', 'en');
+        document.documentElement.setAttribute('data-code-wrap', 'true');
+      }
+    })();
+  </script>
+</head>
+<body>
+  <div id="root"></div>
+  <noscript>This tutorial runs Python in your browser, so it needs JavaScript.</noscript>
+  <script type="module" src="/src/build/main.tsx"></script>
+</body>
+</html>

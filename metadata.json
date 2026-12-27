@@ -1,0 +1,6 @@
+{
+  "name": "Zero to Flask Study Notes",
+  "description": "Beginner-friendly study notes teaching SQLite, Flask, and Jinja2 from zero with runnable examples, practice tasks, and quizzes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

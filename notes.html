@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zero to Flask — Interactive Full-Stack Study Notes</title>
+  <meta name="description" content="Self-contained interactive study notes covering SQLite Mastery, Backend Basics, Flask, Jinja2, HTMX, and Analytics through 8 sections, 31 lessons, and 93 hands-on coding steps.">
+  <meta property="og:title" content="Zero to Flask — Interactive Full-Stack Study Notes">
+  <meta property="og:description" content="Self-contained interactive study notes covering SQLite Mastery, Backend Basics, Flask, Jinja2, HTMX, and Analytics through 8 sections, 31 lessons, and 93 hands-on coding steps.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#181825">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme-pref');
+        var theme = (saved === 'dracula-light' || saved === 'latte') ? 'dracula-light' : 'dracula';
+        document.documentElement.setAttribute('data-theme', theme);
+        var tc = document.querySelector('meta[name="theme-color"]');
+        if (tc) tc.setAttribute('content', theme === 'dracula-light' ? '#EFF1F5' : '#181825');
+        var savedLang = localStorage.getItem('lang-pref');
+        var lang = savedLang === 'bn' ? 'bn' : 'en';
+        document.documentElement.setAttribute('data-lang', lang);
+        document.documentElement.setAttribute('lang', lang);
+        var savedWrap = localStorage.getItem('code-wrap-pref');
+        document.documentElement.setAttribute('data-code-wrap', savedWrap === 'false' ? 'false' : 'true');
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'dracula');
+        document.documentElement.setAttribute('data-lang', 'en');
+        document.documentElement.setAttribute('lang', 'en');
+        document.documentElement.setAttribute('data-code-wrap', 'true');
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="style.css?v=10">
+</head>
+<body data-text-size="normal">
+  <a class="skip-link" id="skip-link" href="#main-content">Skip to lesson</a>
+
+  <header class="topbar">
+    <div class="topbar-brand">
+      <button
+        type="button"
+        id="menu-toggle"
+        class="sidebar-toggle-btn"
+        aria-label="Toggle section navigation"
+        aria-controls="sidebar"
+        aria-expanded="false"
+        title="Show / hide sections"
+      >
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+          <line x1="9" y1="4" x2="9" y2="20"></line>
+        </svg>
+        <span class="sidebar-toggle-label" id="menu-toggle-label">Sections</span>
+      </button>
+      <a href="#top" id="brand-link" class="brand-title">
+        <span class="brand-emblem" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v7.31"></path><path d="M14 9.3V2"></path><path d="M8.5 2h7"></path><path d="M14 9.3a6.5 6.5 0 1 1-4 0"></path><path d="M5.52 16h12.96"></path></svg>
+        </span>
+        <span class="brand-title-text">Zero to Flask</span>
+      </a>
+    </div>
+
+    <nav class="subject-tabs phase-tabs" role="tablist" aria-label="Curriculum sections">
+      <button type="button" class="subject-tab" role="tab" id="tab-sqlite" data-phase="sqlite" aria-selected="true">SQLite</button>
+      <button type="button" class="subject-tab" role="tab" id="tab-backend" data-phase="backend" aria-selected="false">Backend</button>
+      <button type="button" class="subject-tab" role="tab" id="tab-phase-1" data-phase="phase-1" aria-selected="false">Phase 1</button>
+      <button type="button" class="subject-tab" role="tab" id="tab-phase-2" data-phase="phase-2" aria-selected="false">Phase 2</button>
+      <button type="button" class="subject-tab" role="tab" id="tab-phase-3" data-phase="phase-3" aria-selected="false">Phase 3</button>
+      <button type="button" class="subject-tab" role="tab" id="tab-phase-4" data-phase="phase-4" aria-selected="false">Phase 4</button>
+      <button type="button" class="subject-tab" role="tab" id="tab-phase-5" data-phase="phase-5" aria-selected="false">Phase 5</button>
+      <button type="button" class="subject-tab" role="tab" id="tab-phase-6" data-phase="phase-6" aria-selected="false">Phase 6</button>
+    </nav>
+
+    <div class="topbar-actions">
+      <a class="text-size-button" href="/" style="text-decoration:none">Back to the course</a>
+      <button type="button" id="progress-tracker-btn" class="progress-tracker-btn" aria-label="Open progress tracker" aria-haspopup="dialog" aria-expanded="false">
+        <span class="progress-tracker-text" id="topbar-progress-text">0/93 · 0%</span>
+        <span class="progress-tracker-mini-track" aria-hidden="true"><span class="progress-tracker-mini-fill" id="topbar-progress-fill"></span></span>
+      </button>
+      <button type="button" id="lab-toggle-btn" class="lab-toggle-button" aria-pressed="true" aria-label="Toggle interactive coding lab">
+        Lab: Open
+      </button>
+      <button type="button" id="text-size-btn" class="text-size-button" aria-label="Change reading text size">
+        <span class="text-size-icon" aria-hidden="true">Aa</span><span class="text-size-prefix">Text: </span><span class="text-size-val">Normal</span>
+      </button>
+      <button type="button" id="lang-toggle-btn" class="lang-btn" aria-pressed="false" aria-label="Switch language to Bengali" title="বাংলায় পড়ুন">
+        <svg class="lang-globe-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+        <span class="lang-btn-label">বাংলা</span>
+      </button>
+      <button type="button" id="theme-toggle-btn" class="theme-btn" aria-label="Toggle light and dark theme" title="Switch to light mode">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="mobile-view-bar" id="mobile-view-bar" role="tablist" aria-label="Switch between lesson and coding lab">
+    <button type="button" class="mobile-view-tab" data-mobile-view="lesson" aria-selected="true">Lesson</button>
+    <button type="button" class="mobile-view-tab" data-mobile-view="lab" aria-selected="false">Practice Lab</button>
+  </div>
+
+  <div class="layout" id="app-layout" data-lab-open="true" data-sidebar-open="false" data-mobile-view="lesson">
+    <div id="drawer-backdrop" class="drawer-backdrop" hidden></div>
+
+    <aside id="sidebar" class="sidebar" aria-label="Lessons" aria-hidden="true">
+      <div class="sidebar-header">
+        <div class="sidebar-subject-row">
+          <h2 id="sidebar-subject-title" class="sidebar-title">SQLite Mastery</h2>
+          <button type="button" id="drawer-close" class="icon-button" aria-label="Close lessons menu" title="Hide sections">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <div class="overall-progress-block" id="overall-progress-block">
+          <div class="progress-meta">
+            <span id="overall-progress-label">Overall: 0/93</span>
+            <span id="overall-progress-percent" class="tabular-nums">0%</span>
+          </div>
+          <div class="progress-track" role="progressbar" id="overall-progress-bar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Overall course progress">
+            <div class="progress-fill progress-fill-overall" id="overall-progress-fill"></div>
+          </div>
+          <button type="button" id="sidebar-open-tracker-btn" class="sidebar-tracker-link">Progress Tracker</button>
+        </div>
+
+        <div class="progress-block" id="progress-block">
+          <div class="progress-meta">
+            <span id="progress-label">0 of 9 done</span>
+            <span id="progress-percent" class="tabular-nums">0%</span>
+          </div>
+          <div class="progress-track" role="progressbar" id="progress-bar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Phase progress">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+        </div>
+      </div>
+
+      <nav aria-label="Curriculum tree" class="lesson-nav">
+        <div id="lesson-list" class="curriculum-tree"></div>
+      </nav>
+    </aside>
+
+    <main id="main-content" class="main-content" tabindex="-1">
+      <div id="lesson-view" class="lesson-container"></div>
+    </main>
+
+    <div
+      id="split-resizer"
+      class="split-resizer"
+      role="separator"
+      aria-orientation="vertical"
+      aria-label="Resize theory and lab panels"
+      aria-controls="main-content lab-pane"
+      aria-valuemin="340"
+      aria-valuemax="1000"
+      aria-valuenow="600"
+      tabindex="0"
+      title="Drag to resize · Double-click to reset"
+    >
+      <span class="split-resizer-grip" aria-hidden="true"></span>
+    </div>
+
+    <aside id="lab-pane" class="lab-pane" aria-label="Interactive coding lab">
+      <div id="lab-root" class="lab-shell"></div>
+    </aside>
+  </div>
+
+  <div id="progress-modal-backdrop" class="progress-modal-backdrop" hidden>
+    <section id="progress-modal" class="progress-modal" role="dialog" aria-modal="true" aria-labelledby="progress-modal-title">
+      <div id="progress-modal-content" class="progress-modal-content"></div>
+    </section>
+  </div>
+
+  <canvas id="celebration-canvas" class="celebration-canvas" aria-hidden="true"></canvas>
+
+  <div id="celebration-toast" class="celebration-toast" role="status" aria-live="polite" hidden></div>
+
+  <input type="file" id="progress-import-input" accept=".txt,text/plain" hidden>
+
+  <script src="sqlite-section.js"></script>
+  <script src="backend-section.js"></script>
+  <script src="phase-1.js"></script>
+  <script src="phase-2.js"></script>
+  <script src="phase-3.js"></script>
+  <script src="phase-4.js"></script>
+  <script src="phase-5.js"></script>
+  <script src="phase-6.js"></script>
+  <script src="diagrams.js?v=8"></script>
+  <script src="sandbox.js"></script>
+  <script src="labs.js?v=9"></script>
+  <script src="curriculum.js"></script>
+  <script src="progress-txt.js"></script>
+  <script src="bn-ui.js?v=8"></script>
+  <script src="bn-steps.js"></script>
+  <script src="bn-lessons.js"></script>
+  <script src="app.js?v=10"></script>
+  <script type="module" src="/src/lab-codemirror-island.tsx"></script>
+</body>
+</html>
